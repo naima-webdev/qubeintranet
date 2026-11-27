@@ -1,0 +1,14 @@
+name: G5 Demo ready
+description: Before the final demo
+labels: ["phase:deliver", "gate:G5"]
+body:
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: All Must acceptance tests pass
+        - label: NFRs measured
+        - label: Demo environment frozen and tagged
+        - label: Demo script rehearsed; fallback ready
+        - label: Known limitations list ready

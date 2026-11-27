@@ -1,0 +1,32 @@
+name: Weekly status update
+description: Posted by the Lead every Friday
+labels: ["phase:build", "status"]
+body:
+  - type: input
+    id: week
+    attributes: {label: Week (B1-B4)}
+  - type: dropdown
+    id: scope
+    attributes: {label: Scope, options: ["Green", "Amber", "Red"]}
+  - type: dropdown
+    id: schedule
+    attributes: {label: Schedule, options: ["Green", "Amber", "Red"]}
+  - type: dropdown
+    id: quality
+    attributes: {label: Quality, options: ["Green", "Amber", "Red"]}
+  - type: input
+    id: musts
+    attributes: {label: "Musts done / total"}
+  - type: textarea
+    id: progress
+    attributes: {label: Progress}
+    validations: {required: true}
+  - type: textarea
+    id: risks
+    attributes: {label: Top 3 risks}
+  - type: textarea
+    id: decisions
+    attributes: {label: Decisions needed (with date)}
+  - type: textarea
+    id: next
+    attributes: {label: Next week}

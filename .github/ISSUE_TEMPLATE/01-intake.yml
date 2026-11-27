@@ -1,0 +1,39 @@
+name: Intake
+description: New PoC request (G0)
+labels: ["phase:intake"]
+body:
+  - type: dropdown
+    id: track
+    attributes: {label: Track, options: ["NDA", "Open (no NDA)"]}
+    validations: {required: true}
+  - type: dropdown
+    id: source
+    attributes: {label: Source, options: ["External company", "Internal idea"]}
+    validations: {required: true}
+  - type: input
+    id: who
+    attributes: {label: Company/team and contact}
+    validations: {required: true}
+  - type: textarea
+    id: problem
+    attributes: {label: Problem (in the requester's words)}
+    validations: {required: true}
+  - type: textarea
+    id: outcome
+    attributes: {label: Desired outcome and what success looks like}
+    validations: {required: true}
+  - type: textarea
+    id: data
+    attributes: {label: "Data involved (type, sensitivity, volume, personal data?)"}
+  - type: textarea
+    id: systems
+    attributes: {label: Systems/APIs to integrate}
+  - type: textarea
+    id: constraints
+    attributes: {label: "Constraints (deadline, budget, tech, compliance)"}
+  - type: dropdown
+    id: nda
+    attributes: {label: NDA status, options: ["Needs NDA", "Client NDA", "None needed"]}
+  - type: textarea
+    id: production
+    attributes: {label: Production intent after the PoC}

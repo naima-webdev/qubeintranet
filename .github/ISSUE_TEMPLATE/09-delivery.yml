@@ -1,0 +1,15 @@
+name: G6 Delivery and handover
+description: Demo, handover, production plan
+labels: ["phase:deliver", "gate:G6"]
+body:
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: Demo held; criteria rated by sponsor
+        - label: Handover pack delivered (docs/12-handover.md)
+        - label: Production follow-up plan delivered (docs/13-production-plan.md)
+        - label: Sponsor acceptance recorded in decisions/
+        - label: Closure completed (docs/14-closure.md)
+        - label: Access removed; data returned/deleted; repo archived per track

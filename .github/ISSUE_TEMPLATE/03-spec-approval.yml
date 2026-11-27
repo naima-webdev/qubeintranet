@@ -1,0 +1,21 @@
+name: G2 Specification approval
+description: Specification review and sign-off
+labels: ["phase:specify", "gate:G2"]
+body:
+  - type: input
+    id: version
+    attributes: {label: Specification version}
+    validations: {required: true}
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: Success criteria measurable (method and threshold)
+        - label: Scope in/out/deferred
+        - label: Requirements with IDs, MoSCoW, acceptance criteria
+        - label: NFRs quantified
+        - label: Data sources and classes
+        - label: Integrations and dependencies with owners/dates
+        - label: Estimate fits 3-4 weeks with buffer
+        - label: Sponsor sign-off; status set to approved; tag spec-v1.0

@@ -1,0 +1,20 @@
+name: Gates
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  gate-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Spec / architecture / tech stack approved before code (G2, G3)
+        run: ./scripts/check-gates.sh
+      - name: Decision records have reason and owner
+        run: |
+          shopt -s nullglob
+          for f in decisions/*.md; do
+            [ "$(basename "$f")" = "_template.md" ] && continue
+            grep -Eq '^\- \*\*Reason.*:\*\*[[:space:]]*[^[:space:]]' "$f" || { echo "Missing reason in $f"; exit 1; }
+            grep -Eq '^\- \*\*Owner.*:\*\*[[:space:]]*[^[:space:]]' "$f" || { echo "Missing owner in $f"; exit 1; }
+          done

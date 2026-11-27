@@ -1,0 +1,23 @@
+name: G4 Mid-point review
+description: End of week 2
+labels: ["phase:build", "gate:G4"]
+body:
+  - type: textarea
+    id: demo
+    attributes: {label: What was demonstrated}
+    validations: {required: true}
+  - type: textarea
+    id: criteria
+    attributes: {label: Status vs success criteria}
+  - type: dropdown
+    id: outcome
+    attributes: {label: Outcome, options: ["Continue", "Change scope", "Pause", "Stop"]}
+    validations: {required: true}
+  - type: textarea
+    id: reason
+    attributes: {label: Reason}
+    validations: {required: true}
+  - type: input
+    id: owner
+    attributes: {label: Decision owner}
+    validations: {required: true}

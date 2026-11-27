@@ -1,0 +1,26 @@
+name: G3 Architecture and tech stack approval
+description: Must pass before any code
+labels: ["phase:design", "gate:G3"]
+body:
+  - type: input
+    id: version
+    attributes: {label: Architecture version}
+    validations: {required: true}
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: Context and container diagrams
+        - label: Every Must mapped to components (traceability)
+        - label: Data model/flows with data classes
+        - label: Interfaces and integration plan
+        - label: Deployment and environments defined
+        - label: Security review (OWASP; LLM risks if AI)
+        - label: Tech stack ADR written; deviations justified
+        - label: Subprocessors approved
+        - label: Cost estimate and budget alerts
+        - label: Riskiest assumption has a spike plan
+        - label: Repo, CI, environments ready
+        - label: Brand inputs (color patterns, logo) and storage ready
+        - label: Status approved; tag arch-v1.0

@@ -1,0 +1,30 @@
+name: G1 Go/no-go and agreements
+description: Qualification gate
+labels: ["phase:qualify", "gate:G1"]
+body:
+  - type: input
+    id: score
+    attributes: {label: Qualification score (/20)}
+    validations: {required: true}
+  - type: dropdown
+    id: decision
+    attributes: {label: Decision, options: ["Go", "Go with conditions", "Not now", "No-go"]}
+    validations: {required: true}
+  - type: textarea
+    id: reason
+    attributes: {label: Reason}
+    validations: {required: true}
+  - type: input
+    id: owner
+    attributes: {label: Decision owner}
+    validations: {required: true}
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: Scoping call held, notes recorded
+        - label: Decision recorded in decisions/
+        - label: NDA/terms signed (reference recorded); DPA if personal data
+        - label: Team and roles assigned
+        - label: Repo created with correct visibility

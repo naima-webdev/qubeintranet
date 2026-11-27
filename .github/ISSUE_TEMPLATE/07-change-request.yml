@@ -1,0 +1,22 @@
+name: Change request
+description: Any change after G2
+labels: ["change"]
+body:
+  - type: textarea
+    id: change
+    attributes: {label: Requested change}
+    validations: {required: true}
+  - type: textarea
+    id: reason
+    attributes: {label: Reason}
+    validations: {required: true}
+  - type: textarea
+    id: impact
+    attributes: {label: "Impact on scope, time, risk, architecture"}
+    validations: {required: true}
+  - type: dropdown
+    id: decision
+    attributes: {label: Decision, options: ["Pending", "Approved", "Rejected"]}
+  - type: input
+    id: owner
+    attributes: {label: Decision owner}
